@@ -1,0 +1,8 @@
+{
+  "name": "linjiang-civic-sim",
+  "version": "7.1.0",
+  "description": "临江履新 · 城市治理模拟（桌面版）",
+  "main": "main.js",
+  "author": "Linjiang Civic Sim",
+  "license": "MIT"
+}

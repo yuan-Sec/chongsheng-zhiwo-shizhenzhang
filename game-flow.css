@@ -1,0 +1,70 @@
+/* 游戏流程外壳样式：标题画面、暂停、菜单面板、存档位、成就、引导、生涯结算 */
+.overlay{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;background:rgba(18,28,25,.55);backdrop-filter:blur(3px)}
+.overlay[hidden]{display:none}
+.title-screen{z-index:200;background:#12211d}
+.title-bg{position:absolute;inset:0;background:linear-gradient(160deg,#1d3a33 0%,#27493f 45%,#3c5a49 100%);background-image:url('assets/keyart.jpg');background-size:cover;background-position:center;opacity:.9}
+.title-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,17,.25),rgba(10,20,17,.72))}
+.title-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:34px;padding:24px;max-height:100vh;overflow:auto}
+.title-logo{text-align:center;color:#f4efe2}
+.title-logo h1{margin:0;font-size:clamp(44px,7vw,76px);letter-spacing:.18em;font-weight:800;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.title-logo p{margin:10px 0 0;letter-spacing:.32em;font-size:13px;color:#cfe0d3}
+.title-buttons{display:flex;flex-direction:column;gap:10px;width:min(320px,84vw)}
+.title-buttons button{padding:13px 18px;font-size:16px;border-radius:6px;border:1px solid rgba(244,239,226,.35);background:rgba(18,33,29,.72);color:#f4efe2;cursor:pointer;transition:background .15s,transform .15s}
+.title-buttons button:hover:not(:disabled){background:rgba(64,102,86,.85);transform:translateX(4px)}
+.title-buttons button.primary{background:#c2542f;border-color:#c2542f;font-weight:700}
+.title-buttons button.primary:hover:not(:disabled){background:#d96a41}
+.title-buttons button:disabled{opacity:.4;cursor:not-allowed}
+.title-foot{display:flex;gap:18px;color:#b9c9bd;font-size:12px;flex-wrap:wrap;justify-content:center}
+.pause-card,.menu-card,.summary-card{background:#fbfaf5;color:#22302b;border-radius:10px;padding:26px 28px;width:min(560px,92vw);max-height:88vh;overflow:auto;box-shadow:0 18px 60px rgba(0,0,0,.4);position:relative}
+.pause-card h2,.menu-card h2{margin:0 0 6px}
+.pause-buttons{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.pause-buttons button{padding:11px 14px;font-size:15px;border-radius:6px;border:1px solid #cfd6cd;background:#fff;cursor:pointer;text-align:left}
+.pause-buttons button:hover{background:#eef2ea}
+.pause-buttons button.primary{background:#c2542f;border-color:#c2542f;color:#fff;font-weight:700}
+.menu-close{position:absolute;top:10px;right:12px;border:0;background:none;font-size:24px;cursor:pointer;color:#6a7a70}
+.menu-card h3{margin:18px 0 8px;font-size:14px;color:#41544a}
+.check{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px;cursor:pointer}
+.slot-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.slot-card{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #d8ded4;border-radius:8px;padding:12px 14px;background:#fff}
+.slot-card.current{border-color:#c2542f;box-shadow:0 0 0 1px #c2542f inset}
+.slot-info{display:flex;flex-direction:column;gap:3px;font-size:13px}
+.slot-info small{color:#7d8a80}
+.slot-actions{display:flex;gap:6px;flex-shrink:0}
+.slot-actions button{padding:7px 12px;border-radius:6px;border:1px solid #cfd6cd;background:#fff;cursor:pointer;font-size:13px}
+.slot-actions button.primary{background:#2f6b52;border-color:#2f6b52;color:#fff}
+.slot-actions button.danger{color:#a33a2a;border-color:#d9b3aa}
+.achv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.achv{border:1px solid #d8ded4;border-radius:8px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:4px;font-size:13px;opacity:.62}
+.achv.got{opacity:1;border-color:#c9a13c;background:#fdf8ec}
+.achv strong{font-size:14px}
+.achv small{color:#7d8a80}
+#tutorial-card{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:120;width:min(480px,92vw);background:#20342c;color:#f1ede0;border-radius:10px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.45);border:1px solid #3d5a4c}
+#tutorial-card[hidden]{display:none}
+#tutorial-card p{margin:8px 0;font-size:14px;line-height:1.65}
+.tut-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#b7d0bf}
+.tut-head button{border:0;background:none;color:#b7d0bf;font-size:20px;cursor:pointer}
+.tut-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px}
+.tut-actions .muted{color:#9db8a6}
+.tut-actions button{padding:7px 14px;border-radius:6px;border:1px solid #4a6a58;background:#2c4a3c;color:#f1ede0;cursor:pointer;font-size:13px}
+.tut-actions button.primary{background:#c2542f;border-color:#c2542f;font-weight:700}
+#tutorial-ring{position:fixed;z-index:110;border:2px solid #e8a13c;border-radius:8px;pointer-events:none;box-shadow:0 0 0 4px rgba(232,161,60,.25);transition:all .25s}
+#tutorial-ring[hidden]{display:none}
+#summary-overlay{z-index:160}
+.summary-card{width:min(880px,94vw)}
+.summary-kicker{font-size:12px;letter-spacing:.3em;color:#8a6d3b}
+.summary-head h2{margin:6px 0;font-size:24px}
+.summary-head p{margin:0;color:#5c6b62;font-size:14px}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.summary-grid>div{background:#fff;border:1px solid #dde3d8;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.summary-grid small{color:#7d8a80;font-size:12px}
+.summary-grid strong{font-size:22px}
+.summary-grid span{font-size:12px;color:#5c6b62}
+.summary-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.summary-cols h3{margin:10px 0 8px;font-size:14px}
+.summary-scroll{max-height:220px;overflow:auto}
+.summary-chart{height:90px}
+.summary-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.summary-actions button{padding:10px 16px;border-radius:6px;border:1px solid #cfd6cd;background:#fff;cursor:pointer;font-size:14px}
+.summary-actions button.primary{background:#c2542f;border-color:#c2542f;color:#fff;font-weight:700}
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{transition:none!important;animation:none!important}
+@media (max-width:720px){.summary-cols{grid-template-columns:1fr}.title-logo h1{letter-spacing:.08em}}

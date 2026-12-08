@@ -3,3 +3,9 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 *.local
+
+android/debug.keystore
+dist/
+*.zip
+.temp/
+node_modules/

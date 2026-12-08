@@ -29,3 +29,8 @@ footer{background:var(--surface);padding:8px 22px;border-top:1px solid var(--lin
 @media(max-width:800px){header{position:relative;min-height:auto;padding:12px}.stats{width:100%;order:3;justify-content:space-between}.stat{flex:1;padding:0 6px;text-align:center}.stat small{font-size:10px}.stat strong{font-size:15px}main{display:block;padding:10px}.worldbar{min-height:48px}.worldbar strong{font-size:20px}.viewbar{width:100%;overflow-x:auto}.viewbar label{margin-left:auto;white-space:nowrap}#mapview,#regional,#systemview{padding:10px;border-radius:8px}aside{margin-top:12px;border-radius:8px}#panel{max-height:none;padding:18px 15px}nav{position:sticky;top:0;z-index:5}.selection{flex-wrap:wrap}.timecontrols{width:100%;justify-content:stretch}.timecontrols button{flex:1}.agenda-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.brand{font-size:18px}.brand span{letter-spacing:.08em}.stats .stat:nth-child(n+4){display:none}.worldbar #date{display:block}.tools button{min-width:calc(25% - 4px);flex-basis:calc(25% - 4px)}.funding{font-size:11px}.agenda-grid{grid-template-columns:1fr}.brief-title h2{font-size:22px}.brief-title strong{font-size:19px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* 军队模式：隐藏城建地图、基层地图按钮与图层选择，保留时间推进控件 */
+body.military-mode #mapview,body.military-mode #viewMap,body.military-mode .viewbar label{display:none}
+body.military-mode .selection{border-top:0;padding-top:4px}
+body.military-mode .worldbar strong{color:var(--accent)}

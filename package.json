@@ -1,1 +1,48 @@
-{"name":"linjiang-civic-sim","version":"7.0.0","private":true,"scripts":{"start":"node server.cjs","test":"node test.cjs && node career.test.cjs && node map.test.cjs && node civic.test.cjs && node staffing.test.cjs && node profile.test.cjs"}}
+{
+  "name": "linjiang-civic-sim",
+  "version": "7.1.0",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "node server.cjs",
+    "start:desktop": "electron .",
+    "test": "node test.cjs && node career.test.cjs && node map.test.cjs && node civic.test.cjs && node staffing.test.cjs && node profile.test.cjs && node achievements.test.cjs",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.linjiang.civicsim",
+    "productName": "临江履新",
+    "directories": { "output": "release" },
+    "files": [
+      "index.html",
+      "*.js",
+      "*.css",
+      "assets/**/*",
+      "electron/**/*",
+      "!*.test.cjs",
+      "!journey.cjs",
+      "!server.cjs"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "临江履新",
+      "artifactName": "LinjiangCivicSim-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "LinjiangCivicSim-Portable-${version}.${ext}"
+    }
+  }
+}
